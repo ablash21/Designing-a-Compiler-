@@ -1,0 +1,160 @@
+Classes:
+  Class: A (Parent: null)
+    Fields:
+      x: Integer
+    Methods:
+      Method: change
+        Arguments: None
+        Argument Types: None
+        Variables: None
+  Class: B (Parent: A)
+    Fields:
+      x: Integer
+    Methods:
+      Method: change
+        Arguments: None
+        Argument Types: None
+        Variables: None
+  Class: C (Parent: B)
+    Fields:
+      x: Integer
+    Methods:
+      Method: change
+        Arguments: None
+        Argument Types: None
+        Variables: None
+      Method: hey
+        Arguments: None
+        Argument Types: None
+        Variables:
+          k: Integer
+  Class: test (Parent: null)
+    Fields: None
+    Methods:
+      Method: main
+        Arguments:
+          args: string[]
+        Argument Types: None
+        Variables: None
+  Class: D (Parent: C)
+    Fields:
+      x: Integer
+    Methods:
+      Method: change
+        Arguments: None
+        Argument Types: None
+        Variables: None
+      Method: hey
+        Arguments: None
+        Argument Types: None
+        Variables:
+          k: Integer
+MAIN
+PRINT 
+CALL 
+BEGIN
+MOVE  TEMP 101  
+ BEGIN 
+MOVE TEMP 103 HALLOCATE 8
+MOVE TEMP 104 HALLOCATE 8
+HSTORE TEMP 103 gagaaaag 0 D_change
+HSTORE TEMP 103 gagaaaag 4 D_hey
+MOVE TEMP 105 4
+LABEL0 CJUMP LE TEMP 105 7 LABEL1
+HSTORE PLUS TEMP 104 TEMP 105 0  0
+MOVE TEMP 105 PLUS TEMP 105 4
+JUMP LABEL0 
+LABEL1 HSTORE TEMP 104 0 TEMP 103
+RETURN TEMP 104
+END
+HLOAD TEMP 106  TEMP 101  0 
+HLOAD  TEMP 100  TEMP 106 0
+RETURN 
+ TEMP 100 
+END
+(  TEMP 101  
+ ) 
+END
+A_change[ 1 ]
+BEGIN
+
+HSTORE TEMP 0 4 
+ 1 PRINT 
+BEGIN
+ HLOAD TEMP 107 TEMP 0 4
+RETURN TEMP 107
+END
+MOVE TEMP 108 
+BEGIN
+ HLOAD TEMP 109 TEMP 0 4
+RETURN TEMP 109
+END
+RETURN TEMP 108 
+END
+B_change[ 1 ]
+BEGIN
+
+HSTORE TEMP 0 4 
+ 2 PRINT 
+BEGIN
+ HLOAD TEMP 110 TEMP 0 4
+RETURN TEMP 110
+END
+MOVE TEMP 111 
+BEGIN
+ HLOAD TEMP 112 TEMP 0 4
+RETURN TEMP 112
+END
+RETURN TEMP 111 
+END
+C_hey[ 1 ]
+BEGIN
+
+MOVE TEMP 113 
+CALL 
+BEGIN
+MOVE  TEMP 115  
+ TEMP 0 
+HLOAD TEMP 116  TEMP 115  0 
+HLOAD  TEMP 114  TEMP 116 0
+RETURN 
+ TEMP 114 
+END
+(  TEMP 115  
+ ) 
+MOVE TEMP 117 
+BEGIN
+ HLOAD TEMP 118 TEMP 0 4
+RETURN TEMP 118
+END
+RETURN TEMP 117 
+END
+D_change[ 1 ]
+BEGIN
+
+MOVE TEMP 119 
+CALL 
+BEGIN
+MOVE  TEMP 121  
+ BEGIN 
+MOVE TEMP 123 HALLOCATE 8
+MOVE TEMP 124 HALLOCATE 8
+HSTORE TEMP 123 gagaaaag 0 C_change
+HSTORE TEMP 123 gagaaaag 4 C_hey
+MOVE TEMP 125 4
+LABEL2 CJUMP LE TEMP 125 7 LABEL3
+HSTORE PLUS TEMP 124 TEMP 125 0  0
+MOVE TEMP 125 PLUS TEMP 125 4
+JUMP LABEL2 
+LABEL3 HSTORE TEMP 124 0 TEMP 123
+RETURN TEMP 124
+END
+HLOAD TEMP 126  TEMP 121  0 
+HLOAD  TEMP 120  TEMP 126 4
+RETURN 
+ TEMP 120 
+END
+(  TEMP 121  
+ ) 
+RETURN TEMP 119 
+END
